@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}{{ player.name }} — Foosrank{% endblock %}
+
+{% block content %}
+<div class="profile-head">
+  <div>
+    <p class="tag" style="margin-bottom:8px; display:inline-block;">Rank #{{ rank }}</p>
+    <h1>{{ player.name }}</h1>
+  </div>
+  <div class="profile-rating mono">{{ player.rating_rounded }}</div>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><span class="num">{{ player.games_played }}</span><span class="label">Games</span></div>
+  <div class="stat"><span class="num">{{ player.wins }}</span><span class="label">Wins</span></div>
+  <div class="stat"><span class="num">{{ player.losses }}</span><span class="label">Losses</span></div>
+  <div class="stat"><span class="num">{{ player.win_pct }}%</span><span class="label">Win rate</span></div>
+</div>
+
+<h2>Rating over time</h2>
+<canvas id="rating-chart" height="80"></canvas>
+
+<hr class="section-divider">
+
+<h2>Recent matches</h2>
+{% if matches %}
+<div class="match-list">
+  {% for m in matches %}
+  <div class="match-row">
+    <span class="tag">{{ m.match_type }}</span>
+    <div class="match-teams">
+      <span>{{ m.team1_players | map(attribute='name') | join(' & ') }}</span>
+      <span class="match-score">{{ m.team1_score }} &ndash; {{ m.team2_score }}</span>
+      <span>{{ m.team2_players | map(attribute='name') | join(' & ') }}</span>
+    </div>
+    <span class="match-meta">{{ m.played_at.strftime('%d %b %Y') }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><p>No matches yet.</p></div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script>
+  const points = {{ chart_points | tojson }};
+  const ctx = document.getElementById('rating-chart');
+  if (ctx && points.length) {
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: points.map(p => new Date(p.t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })),
+        datasets: [{
+          label: 'Rating',
+          data: points.map(p => p.rating),
+          borderColor: '#d4a64a',
+          backgroundColor: 'rgba(212, 166, 74, 0.12)',
+          borderWidth: 2,
+          pointRadius: 2,
+          pointBackgroundColor: '#d4a64a',
+          fill: true,
+          tension: 0.15,
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#a8adb3', maxTicksLimit: 8 }, grid: { color: '#2a3038' } },
+          y: { ticks: { color: '#a8adb3' }, grid: { color: '#2a3038' } }
+        }
+      }
+    });
+  }
+</script>
+{% endblock %}

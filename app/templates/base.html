@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Foosrank{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('main.leaderboard') }}">
+        <span class="brand-mark" aria-hidden="true"></span>
+        FOOSRANK
+      </a>
+      <nav class="main-nav">
+        <a href="{{ url_for('main.leaderboard') }}" class="{{ 'active' if request.endpoint == 'main.leaderboard' }}">Ladder</a>
+        <a href="{{ url_for('main.matches') }}" class="{{ 'active' if request.endpoint == 'main.matches' }}">Matches</a>
+        <a href="{{ url_for('main.new_match') }}" class="{{ 'active' if request.endpoint == 'main.new_match' }}">Log match</a>
+        <a href="{{ url_for('main.new_player') }}" class="{{ 'active' if request.endpoint == 'main.new_player' }}">Add player</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="rod-divider" aria-hidden="true"></div>
+
+  <main class="wrap page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Foosrank &mdash; Elo ratings for the office foosball table.</span>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

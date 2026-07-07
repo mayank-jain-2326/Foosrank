@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Add player — Foosrank{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Add a player</h1>
+    <p>Everyone starts at 1500.</p>
+  </div>
+</div>
+
+<form class="form-card" method="post">
+  <div class="field">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" autofocus required maxlength="80" placeholder="e.g. Mayank">
+  </div>
+  <button class="btn btn-primary" type="submit">Add to the ladder</button>
+</form>
+{% endblock %}

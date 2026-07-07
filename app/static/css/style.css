@@ -1,0 +1,379 @@
+/* -------------------------------------------------------------------------
+   Foosrank — "clubhouse scoreboard" theme
+   Felt green + trophy gold on a dark charcoal ground, Teko for big
+   numbers, Inter for UI text, IBM Plex Mono for tabular stat figures.
+   ---------------------------------------------------------------------- */
+
+:root {
+  --bg: #14181b;
+  --bg-elevated: #1c2126;
+  --bg-elevated-2: #232a31;
+  --line: #2a3038;
+
+  --felt: #2f7a4f;
+  --felt-bright: #46b579;
+  --gold: #d4a64a;
+  --gold-dim: #a8843d;
+  --steel: #6f93b3;
+  --red: #c1503f;
+  --red-bright: #e0725f;
+
+  --chalk: #f2f1ec;
+  --chalk-dim: #a8adb3;
+  --chalk-faint: #6c7278;
+
+  --font-display: "Teko", "Arial Narrow", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  --radius: 6px;
+  --wrap: 960px;
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: var(--steel); text-decoration: none; }
+a:hover { color: var(--felt-bright); }
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin: 0 0 0.4em;
+  color: var(--chalk);
+}
+h1 { font-size: 2.6rem; line-height: 1; }
+h2 { font-size: 1.7rem; line-height: 1.1; }
+h3 { font-size: 1.25rem; }
+
+p { color: var(--chalk-dim); }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---------- header ---------- */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-elevated);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--chalk);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand:hover { color: var(--gold); }
+.brand-mark {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--felt-bright), var(--felt) 70%);
+  box-shadow: 0 0 0 3px rgba(212, 166, 74, 0.25);
+  display: inline-block;
+}
+.main-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+.main-nav a {
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--chalk-dim);
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.main-nav a:hover { color: var(--chalk); }
+.main-nav a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* ---------- signature: the "rod divider" -----------------------------
+   A thin horizontal bar with small round "player" markers, standing in
+   for a foosball table rod. Used between major sections instead of a
+   plain <hr>. */
+
+.rod-divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold-dim), var(--gold) 50%, var(--gold-dim));
+  position: relative;
+  opacity: 0.9;
+}
+.rod-divider::before,
+.rod-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--gold);
+  transform: translateY(-50%);
+}
+.rod-divider::before { left: 12%; }
+.rod-divider::after { right: 12%; }
+
+.section-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 32px 0;
+  border: none;
+}
+
+/* ---------- layout ---------- */
+
+.page { padding: 36px 20px 60px; }
+.page-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.page-head p { margin: 4px 0 0; }
+
+/* ---------- flash messages ---------- */
+
+.flash-stack { display: grid; gap: 10px; margin-bottom: 24px; }
+.flash {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 0.92rem;
+  border: 1px solid var(--line);
+}
+.flash-success { border-color: var(--felt); color: var(--felt-bright); background: rgba(47, 122, 79, 0.12); }
+.flash-error { border-color: var(--red); color: var(--red-bright); background: rgba(193, 80, 63, 0.12); }
+
+/* ---------- buttons & forms ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-elevated-2);
+  color: var(--chalk);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--gold); color: var(--gold); }
+.btn-primary {
+  background: var(--felt);
+  border-color: var(--felt);
+  color: #0d150f;
+}
+.btn-primary:hover { background: var(--felt-bright); border-color: var(--felt-bright); color: #0d150f; }
+
+.field { display: grid; gap: 6px; margin-bottom: 18px; }
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--chalk-dim);
+}
+.field input,
+.field select {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--chalk);
+}
+.field input:focus,
+.field select:focus { border-color: var(--gold); }
+
+.form-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  max-width: 480px;
+}
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.team-block {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  background: var(--bg-elevated-2);
+}
+.team-block h3 { margin-bottom: 12px; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--chalk-dim); }
+
+.type-toggle { display: flex; gap: 10px; margin-bottom: 20px; }
+.type-toggle label {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--chalk-dim);
+}
+.type-toggle input { display: none; }
+.type-toggle input:checked + span { color: var(--bg); }
+.type-toggle label:has(input:checked) {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+}
+
+/* ---------- leaderboard ---------- */
+
+.ladder { width: 100%; border-collapse: collapse; }
+.ladder th {
+  text-align: left;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--chalk-faint);
+  font-weight: 600;
+  padding: 0 14px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ladder td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.ladder tbody tr:hover { background: var(--bg-elevated); }
+.ladder .col-rank {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--gold);
+  width: 50px;
+}
+.ladder .col-rank.top1 { color: var(--gold); }
+.ladder .col-name { font-weight: 600; }
+.ladder .col-rating {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.ladder .col-record { color: var(--chalk-dim); font-family: var(--font-mono); }
+.trend { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; }
+.trend.up { color: var(--felt-bright); }
+.trend.down { color: var(--red-bright); }
+.trend.flat { color: var(--chalk-faint); }
+
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  padding: 40px;
+  text-align: center;
+  color: var(--chalk-dim);
+}
+
+/* ---------- match history ---------- */
+
+.match-list { display: grid; gap: 10px; }
+.match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  flex-wrap: wrap;
+}
+.match-teams { display: flex; align-items: center; gap: 14px; font-weight: 600; flex-wrap: wrap; }
+.match-score { font-family: var(--font-mono); font-size: 1.2rem; color: var(--gold); }
+.match-meta { color: var(--chalk-faint); font-size: 0.82rem; font-family: var(--font-mono); }
+.tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--chalk-dim);
+}
+
+/* ---------- player profile ---------- */
+
+.profile-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.profile-rating {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--gold);
+  line-height: 1;
+}
+.stat-row { display: flex; gap: 28px; margin: 18px 0 30px; flex-wrap: wrap; }
+.stat {
+  display: grid;
+  gap: 2px;
+}
+.stat .num { font-family: var(--font-mono); font-size: 1.4rem; font-weight: 600; }
+.stat .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--chalk-faint); }
+
+#rating-chart { width: 100%; height: 220px; background: var(--bg-elevated); border: 1px solid var(--line); border-radius: var(--radius); }
+
+/* ---------- footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 60px;
+  color: var(--chalk-faint);
+  font-size: 0.82rem;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 640px) {
+  h1 { font-size: 2rem; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .ladder th:nth-child(4), .ladder td:nth-child(4) { display: none; }
+  .profile-rating { font-size: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

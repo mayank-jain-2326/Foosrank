@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Ladder — Foosrank{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>The Ladder</h1>
+    <p>Elo ratings, live off the last match played.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('main.new_match') }}">+ Log a match</a>
+</div>
+
+{% if rows %}
+<table class="ladder">
+  <thead>
+    <tr>
+      <th>Rank</th>
+      <th>Player</th>
+      <th>Rating</th>
+      <th>Trend</th>
+      <th>Record</th>
+      <th>Win %</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td class="col-rank {{ 'top1' if row.rank == 1 }}">{{ row.rank }}</td>
+      <td class="col-name"><a href="{{ url_for('main.player_detail', player_id=row.player.id) }}">{{ row.player.name }}</a></td>
+      <td class="col-rating">{{ row.player.rating_rounded }}</td>
+      <td>
+        {% if row.trend is none or row.trend == 0 %}
+          <span class="trend flat">&mdash;</span>
+        {% elif row.trend > 0 %}
+          <span class="trend up">&#9650; {{ '%+.0f'|format(row.trend) }}</span>
+        {% else %}
+          <span class="trend down">&#9660; {{ '%+.0f'|format(row.trend) }}</span>
+        {% endif %}
+      </td>
+      <td class="col-record">{{ row.player.wins }}-{{ row.player.losses }}</td>
+      <td class="col-record">{{ row.player.win_pct }}%</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <p>No players on the board yet.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.new_player') }}">Add your first player</a>
+</div>
+{% endif %}
+{% endblock %}

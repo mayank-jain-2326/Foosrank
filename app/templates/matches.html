@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Matches — Foosrank{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Match history</h1>
+    <p>Last {{ matches|length }} matches, most recent first.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('main.new_match') }}">+ Log a match</a>
+</div>
+
+{% if matches %}
+<div class="match-list">
+  {% for m in matches %}
+  <div class="match-row">
+    <span class="tag">{{ m.match_type }}</span>
+    <div class="match-teams">
+      <span>{{ m.team1_players | map(attribute='name') | join(' &amp; ') | safe }}</span>
+      <span class="match-score">{{ m.team1_score }} &ndash; {{ m.team2_score }}</span>
+      <span>{{ m.team2_players | map(attribute='name') | join(' &amp; ') | safe }}</span>
+    </div>
+    <span class="match-meta">{{ m.played_at.strftime('%d %b %Y, %H:%M') }}</span>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+  <p>No matches logged yet.</p>
+  <a class="btn btn-primary" href="{{ url_for('main.new_match') }}">Log the first one</a>
+</div>
+{% endif %}
+{% endblock %}
